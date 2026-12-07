@@ -161,7 +161,7 @@ adb shell cmd uimode night yes >/dev/null || true
 shot 04-timers-dark 5
 adb shell cmd uimode night no >/dev/null || true
 
-if adb logcat -d | grep -q "FATAL EXCEPTION"; then
+if adb logcat -d | grep -A1 "FATAL EXCEPTION" | grep -q "Process: com.pomwik.multitimer,"; then
   adb logcat -d | grep -A30 "FATAL EXCEPTION"; echo "App crashed"; exit 1
 fi
 rm -f "$OUT/ui.xml"

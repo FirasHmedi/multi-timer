@@ -99,7 +99,7 @@ if bound; then
 else
   echo "Widget not added to the home screen (best effort, not a failure)"
 fi
-if adb logcat -d | grep -q "FATAL EXCEPTION"; then
+if adb logcat -d | grep -A1 "FATAL EXCEPTION" | grep -q "Process: com.pomwik.multitimer,"; then
   adb logcat -d | grep -A30 "FATAL EXCEPTION"; echo "App crashed"; exit 1
 fi
 rm -f "$OUT/ui.xml"
