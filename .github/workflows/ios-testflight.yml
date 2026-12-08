@@ -9,10 +9,10 @@ name: iOS TestFlight (build signé)
 #   ASC_KEY_ID      identifiant de la clé API
 #   ASC_ISSUER_ID   Issuer ID
 #   ASC_KEY_P8      contenu du fichier AuthKey_XXXX.p8
-# L'archive est faite sans signature (la signature automatique d'une archive
-# demande un profil de développement, donc un appareil enregistré). L'export
-# signe ensuite pour l'App Store : Xcode crée lui-même le certificat de
-# distribution et le profil grâce à la clé API.
+# Signature manuelle avec un certificat de distribution et un profil App Store
+# créés par l'API le temps du build
+# (scripts/asc-signing.py) : la clé « App Manager » n'a pas droit à la
+# signature dans le cloud de Xcode, et l'équipe n'a aucun appareil enregistré.
 on:
   workflow_dispatch:
     inputs:
@@ -67,13 +67,39 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ inputs.build_number }}" ios/Minuteurs/Info.plist
           cd ios && pod install
 
-      - name: Archive
+      - name: Certificat et profil temporaires
+        run: |
+          set -e
+          pip3 install --break-system-packages --quiet 'pyjwt[crypto]' requests
+          SIGN="$RUNNER_TEMP/sign"
+          echo "SIGN=$SIGN" >> "$GITHUB_ENV"
+          python3 scripts/asc-signing.py create com.pomwik.multitimer "$SIGN"
+          read -r CERT_ID PROF_ID PROF_UUID PROF_NAME < "$SIGN/ids.txt"
+          echo "PROF_NAME=$PROF_NAME" >> "$GITHUB_ENV"
+          openssl x509 -inform DER -in "$SIGN/cert.cer" -out "$SIGN/cert.pem"
+          P12_PASS=$(openssl rand -hex 16)
+          openssl pkcs12 -export -legacy -inkey "$SIGN/key.pem" -in "$SIGN/cert.pem" -out "$SIGN/dist.p12" -passout "pass:$P12_PASS" \
+            || openssl pkcs12 -export -inkey "$SIGN/key.pem" -in "$SIGN/cert.pem" -out "$SIGN/dist.p12" -passout "pass:$P12_PASS"
+          KC="$RUNNER_TEMP/ci.keychain-db"; KC_PASS=$(openssl rand -hex 16)
+          security create-keychain -p "$KC_PASS" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KC_PASS" "$KC"
+          security import "$SIGN/dist.p12" -k "$KC" -P "$P12_PASS" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PASS" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KC"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$SIGN/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROF_UUID.mobileprovision"
+          # Signature manuelle sur la seule cible de l'appli (pas sur les pods).
+          sed -i '' "s|PRODUCT_BUNDLE_IDENTIFIER = \"com.pomwik.multitimer\";|PRODUCT_BUNDLE_IDENTIFIER = \"com.pomwik.multitimer\"; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = $APPLE_TEAM_ID; CODE_SIGN_IDENTITY = \"Apple Distribution\"; \"CODE_SIGN_IDENTITY[sdk=iphoneos*]\" = \"Apple Distribution\"; PROVISIONING_PROFILE_SPECIFIER = \"$PROF_NAME\";|" ios/Minuteurs.xcodeproj/project.pbxproj
+          grep -c "PROVISIONING_PROFILE_SPECIFIER = \"$PROF_NAME\"" ios/Minuteurs.xcodeproj/project.pbxproj
+
+      - name: Archive signée
         working-directory: ios
         run: |
           set -o pipefail
           xcodebuild -workspace Minuteurs.xcworkspace -scheme Minuteurs -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Minuteurs.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO \
             CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" \
             archive | tail -60
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' -c 'Print :DTSDKName' \
@@ -89,8 +115,11 @@ jobs:
           <dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
             <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict><key>com.pomwik.multitimer</key><string>$PROF_NAME</string></dict>
             <key>uploadSymbols</key><true/>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
@@ -99,10 +128,16 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Minuteurs.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
             -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -60
+
+      - name: Supprimer le certificat et le profil temporaires
+        if: always() && env.SIGN != ''
+        run: |
+          python3 scripts/asc-signing.py delete "$SIGN" || true
+          security delete-keychain "$RUNNER_TEMP/ci.keychain-db" || true
+          rm -rf "$SIGN"
 
       - name: Nettoyage de la clé
         if: always()
