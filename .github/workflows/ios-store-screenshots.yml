@@ -1,0 +1,44 @@
+name: iOS captures App Store
+
+# Envoie les captures du simulateur (branche publiée par ios.yml) sur la fiche
+# App Store de la version en préparation, en anglais et en français.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branche des captures'
+        required: true
+        default: 'ios-screenshots'
+      files:
+        description: 'Captures, dans l’ordre de la fiche'
+        required: true
+        default: '03-timers.png 04-timers-dark.png 02-new-timer.png 01-home.png'
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.branch }}
+          path: captures
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+      - run: pip install 'pyjwt[crypto]' requests
+      - name: Envoi
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          FILES: ${{ inputs.files }}
+        run: |
+          ASC_KEY_PATH="$RUNNER_TEMP/asc/AuthKey.p8" python3 scripts/asc-screenshots.py captures com.pomwik.multitimer $FILES
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

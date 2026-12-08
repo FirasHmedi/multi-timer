@@ -21,6 +21,10 @@ appId: com.pomwik.multitimer
 - inputText: ${CUSTOM}
 - pressKey: Enter
 - tapOn: '45 min'
+# iOS a fait défiler le champ au-dessus du clavier : petit glissement pour revenir en haut.
+- swipe:
+    start: '50%,45%'
+    end: '50%,60%'
 - takeScreenshot: 02-new-timer
 - tapOn: '${START} · 45 min'
 - tapOn:
