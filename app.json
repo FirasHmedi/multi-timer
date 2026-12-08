@@ -143,10 +143,14 @@
     ],
     "locales": {
       "en": {
-        "CFBundleDisplayName": "Multi Timer"
+        "ios": {
+          "CFBundleDisplayName": "Multi Timer"
+        }
       },
       "fr": {
-        "CFBundleDisplayName": "Minuteurs"
+        "ios": {
+          "CFBundleDisplayName": "Minuteurs"
+        }
       }
     }
   }
