@@ -1,5 +1,6 @@
 # Minuteur d'une minute puis retour à l'écran d'accueil : la notification de fin
-# doit s'afficher alors que l'appli est en arrière-plan (capture prise par le workflow).
+# doit arriver alors que l'appli est en arrière-plan. On ouvre ensuite le centre de
+# notifications pour la capturer.
 appId: com.pomwik.multitimer
 ---
 - launchApp
@@ -16,3 +17,15 @@ appId: com.pomwik.multitimer
     visible: ${PAUSE}
     timeout: 10000
 - pressKey: Home
+- extendedWaitUntil:
+    visible: 'texte absent, simple attente de la fin du minuteur'
+    timeout: 75000
+    optional: true
+- swipe:
+    start: '15%,0%'
+    end: '15%,70%'
+- extendedWaitUntil:
+    visible: '.*${NOTIF}.*'
+    timeout: 15000
+    optional: true
+- takeScreenshot: 05-notification
