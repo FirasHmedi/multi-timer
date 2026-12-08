@@ -20,7 +20,11 @@ permissions:
 jobs:
   build-ios:
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 120
+    env:
+      # Le pilote XCUITest de Maestro démarre lentement sur les runners GitHub.
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: '600000'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
     steps:
       - uses: actions/checkout@v5
 
@@ -47,7 +51,7 @@ jobs:
           set -o pipefail
           xcodebuild -workspace Minuteurs.xcworkspace -scheme Minuteurs -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
-            CODE_SIGNING_ALLOWED=NO build | tail -40
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build | tail -40
 
       - name: Simulateur iPhone 6,9 pouces
         run: |
