@@ -10,7 +10,7 @@ appId: com.pomwik.multitimer
 - extendedWaitUntil:
     visible: ${TITLE}
     timeout: 60000
-- assertVisible: '${PASTA}.*'
+- assertVisible: '.*${PASTA}.*'
 - takeScreenshot: 01-home
 # Nouveau minuteur : nom saisi, durée rapide, démarrage.
 - tapOn: ${NEW}
@@ -30,7 +30,7 @@ appId: com.pomwik.multitimer
     visible: ${CUSTOM}
     timeout: 10000
 # Préréglage : un deuxième minuteur doit démarrer.
-- tapOn: '${PASTA}.*'
+- tapOn: '.*${PASTA}.*'
 - extendedWaitUntil:
     visible: ${ENDS}.*
     timeout: 10000

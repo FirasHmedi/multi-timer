@@ -76,6 +76,7 @@ export default function NewTimer() {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: c.bg }}
       contentContainerStyle={styles.body}
       keyboardShouldPersistTaps="handled"
