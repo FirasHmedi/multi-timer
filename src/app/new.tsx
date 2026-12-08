@@ -76,9 +76,12 @@ export default function NewTimer() {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: c.bg }}
       contentContainerStyle={styles.body}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      automaticallyAdjustKeyboardInsets
     >
       <Text style={[styles.section, { color: c.muted }]}>{t('label')}</Text>
       <TextInput

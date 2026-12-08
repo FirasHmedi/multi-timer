@@ -1,0 +1,18 @@
+# Minuteur d'une minute puis retour à l'écran d'accueil : la notification de fin
+# doit s'afficher alors que l'appli est en arrière-plan (capture prise par le workflow).
+appId: com.pomwik.multitimer
+---
+- launchApp
+- extendedWaitUntil:
+    visible: ${TITLE}
+    timeout: 30000
+- tapOn: ${NEW}
+- extendedWaitUntil:
+    visible: '1 min'
+    timeout: 10000
+- tapOn: '1 min'
+- tapOn: '${START} · 1 min'
+- extendedWaitUntil:
+    visible: ${PAUSE}
+    timeout: 10000
+- pressKey: Home

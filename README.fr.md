@@ -51,7 +51,7 @@ La CI (`.github/workflows/android.yml`) lance les vérifications, compile l’AP
 
 Pile : Expo SDK 58, React Native, TypeScript, Expo Router, expo-sqlite, expo-notifications. La logique des minuteurs est dans `src/lib/`, avec des tests Jest.
 
-iOS n’est pas testé.
+iOS : `.github/workflows/ios.yml` compile l’app avec Xcode 26 (sans signature), la lance sur un simulateur iPhone 6,9 pouces avec [Maestro](https://maestro.mobile.dev) en anglais et en français (échec si un minuteur ne démarre pas), prend des captures au format App Store et vérifie que la notification de fin s’affiche quand l’app est en arrière-plan. Le widget d’écran d’accueil existe seulement sur Android. `.github/workflows/ios-testflight.yml` (manuel) compile une archive signée et l’envoie sur TestFlight.
 
 ## Licence
 

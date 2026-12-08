@@ -1,0 +1,38 @@
+# Parcours de captures iOS (simulateur uniquement), lancé par .github/workflows/ios.yml.
+# Les textes viennent de l'appli (variables -e) : le même parcours sert en anglais et en français.
+# Il échoue si un minuteur ne démarre pas (bouton Pause absent).
+appId: com.pomwik.multitimer
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: ${TITLE}
+    timeout: 60000
+- assertVisible: '.*${PASTA}.*'
+- takeScreenshot: 01-home
+# Nouveau minuteur : nom saisi, durée rapide, démarrage.
+- tapOn: ${NEW}
+- extendedWaitUntil:
+    visible: '45 min'
+    timeout: 10000
+- tapOn: ${PLACEHOLDER}
+- inputText: ${CUSTOM}
+- pressKey: Enter
+- tapOn: '45 min'
+- takeScreenshot: 02-new-timer
+- tapOn: '${START} · 45 min'
+- tapOn:
+    text: '(Allow|Autoriser)'
+    optional: true
+- extendedWaitUntil:
+    visible: ${CUSTOM}
+    timeout: 10000
+# Préréglage : un deuxième minuteur doit démarrer.
+- tapOn: '.*${PASTA}.*'
+- extendedWaitUntil:
+    visible: ${ENDS}.*
+    timeout: 10000
+- assertVisible: ${PAUSE}
+- takeScreenshot: 03-timers

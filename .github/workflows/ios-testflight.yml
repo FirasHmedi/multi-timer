@@ -1,0 +1,111 @@
+name: iOS TestFlight (build signé)
+
+# Archive signée et envoi sur App Store Connect (TestFlight), lancement manuel.
+# Le Mac de Firas (macOS 14) ne peut pas installer Xcode 26, exigé par Apple :
+# le build signé se fait ici, sur un runner macOS 26.
+#
+# Secrets du dépôt (clé API App Store Connect, rôle App Manager) :
+#   APPLE_TEAM_ID   identifiant d'équipe
+#   ASC_KEY_ID      identifiant de la clé API
+#   ASC_ISSUER_ID   Issuer ID
+#   ASC_KEY_P8      contenu du fichier AuthKey_XXXX.p8
+# Signature automatique : Xcode crée lui-même le certificat de distribution
+# et le profil grâce à la clé API.
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Numéro de build (doit augmenter à chaque envoi)'
+        required: true
+        default: '1'
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Vérifier les secrets
+        run: |
+          for s in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID; do
+            if [ -z "${!s}" ]; then echo "::error::secret $s manquant"; exit 1; fi
+          done
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [ -z "$ASC_KEY_P8" ]; then echo "::error::secret ASC_KEY_P8 manquant"; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey.p8" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - name: Projet iOS (prebuild) et pods
+        run: |
+          npx expo prebuild --platform ios --no-install
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ inputs.build_number }}" ios/Minuteurs/Info.plist
+          cd ios && pod install
+
+      - name: Archive signée
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace Minuteurs.xcworkspace -scheme Minuteurs -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Minuteurs.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" \
+            archive | tail -60
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' -c 'Print :DTSDKName' \
+            "$RUNNER_TEMP/Minuteurs.xcarchive/Products/Applications/Minuteurs.app/Info.plist"
+
+      - name: Envoi sur App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Minuteurs.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -60
+
+      - name: Nettoyage de la clé
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

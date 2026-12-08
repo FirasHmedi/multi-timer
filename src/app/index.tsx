@@ -78,6 +78,8 @@ export default function Home() {
   return (
     <View style={[styles.flex, { backgroundColor: c.bg }]}>
       <FlatList
+        // iOS 26: the header is transparent, so the list must inset itself under it.
+        contentInsetAdjustmentBehavior="automatic"
         data={sorted}
         keyExtractor={(x) => x.id}
         renderItem={({ item }) => <TimerCard timer={item} now={api.now} />}

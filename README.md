@@ -51,7 +51,7 @@ CI (`.github/workflows/android.yml`) runs the checks, builds the APK, takes scre
 
 Stack: Expo SDK 58, React Native, TypeScript, Expo Router, expo-sqlite, expo-notifications. The timer logic is in `src/lib/` with Jest tests.
 
-iOS is not tested.
+iOS: `.github/workflows/ios.yml` builds the app with Xcode 26 (no signing), runs it on an iPhone 6.9" simulator with [Maestro](https://maestro.mobile.dev) in English and French (fails if a timer does not start), takes App Store-size screenshots, and checks that the end notification shows while the app is in the background. The home-screen widget is Android only. `.github/workflows/ios-testflight.yml` (manual) builds a signed archive and uploads it to TestFlight.
 
 ## License
 
