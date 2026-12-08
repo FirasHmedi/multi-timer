@@ -76,6 +76,7 @@ jobs:
           python3 scripts/asc-signing.py create com.pomwik.multitimer "$SIGN"
           read -r CERT_ID PROF_ID PROF_UUID PROF_NAME < "$SIGN/ids.txt"
           echo "PROF_NAME=$PROF_NAME" >> "$GITHUB_ENV"
+          export PROF_NAME
           openssl x509 -inform DER -in "$SIGN/cert.cer" -out "$SIGN/cert.pem"
           P12_PASS=$(openssl rand -hex 16)
           openssl pkcs12 -export -legacy -inkey "$SIGN/key.pem" -in "$SIGN/cert.pem" -out "$SIGN/dist.p12" -passout "pass:$P12_PASS" \
@@ -91,7 +92,8 @@ jobs:
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           cp "$SIGN/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROF_UUID.mobileprovision"
           # Signature manuelle sur la seule cible de l'appli (pas sur les pods).
-          sed -i '' "s|PRODUCT_BUNDLE_IDENTIFIER = \"com.pomwik.multitimer\";|PRODUCT_BUNDLE_IDENTIFIER = \"com.pomwik.multitimer\"; CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = $APPLE_TEAM_ID; CODE_SIGN_IDENTITY = \"Apple Distribution\"; \"CODE_SIGN_IDENTITY[sdk=iphoneos*]\" = \"Apple Distribution\"; PROVISIONING_PROFILE_SPECIFIER = \"$PROF_NAME\";|" ios/Minuteurs.xcodeproj/project.pbxproj
+          # (pod install réécrit le projet : la valeur peut être avec ou sans guillemets)
+          perl -pi -e 's/(PRODUCT_BUNDLE_IDENTIFIER = "?com\.pomwik\.multitimer"?;)/$1 CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = $ENV{APPLE_TEAM_ID}; CODE_SIGN_IDENTITY = "Apple Distribution"; "CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution"; PROVISIONING_PROFILE_SPECIFIER = "$ENV{PROF_NAME}";/' ios/Minuteurs.xcodeproj/project.pbxproj
           grep -c "PROVISIONING_PROFILE_SPECIFIER = \"$PROF_NAME\"" ios/Minuteurs.xcodeproj/project.pbxproj
 
       - name: Archive signée
