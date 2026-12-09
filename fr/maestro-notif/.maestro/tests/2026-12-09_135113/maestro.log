@@ -1,0 +1,177 @@
+13:51:13.258 [ INFO] maestro.cli.report.TestDebugReporter.logSystemInfo: Debug output path: /Users/runner/work/multi-timer/multi-timer/.maestro/../captures/fr/maestro-notif/.maestro/tests/2026-12-09_135113
+13:51:13.262 [ INFO] MAESTRO.logSystemInfo: ---- System Info ----
+13:51:13.262 [ INFO] MAESTRO.logSystemInfo: Maestro Version: 2.13.0
+13:51:13.263 [ INFO] MAESTRO.logSystemInfo: CI: github
+13:51:13.263 [ INFO] MAESTRO.logSystemInfo: OS Name: Mac OS X
+13:51:13.263 [ INFO] MAESTRO.logSystemInfo: OS Version: 26.7.2
+13:51:13.263 [ INFO] MAESTRO.logSystemInfo: Architecture: aarch64
+13:51:13.264 [ INFO] MAESTRO.logSystemInfo: Java Version: 21
+13:51:13.411 [ INFO] MAESTRO.logSystemInfo: Xcode Version: 26.6
+13:51:13.475 [ INFO] MAESTRO.logSystemInfo: Flutter Version: Undefined
+13:51:13.519 [ INFO] MAESTRO.logSystemInfo: Flutter Channel: Undefined
+13:51:13.519 [ INFO] MAESTRO.logSystemInfo: ---------------------
+13:51:18.086 [ INFO] maestro.cli.command.TestCommand.runShardSuite: [shard 1] Selected device 53F06185-FD9D-4901-B900-E241B9D45EB6 using port 50670 with execution plan ExecutionPlan(flowsToRun=[/Users/runner/work/multi-timer/multi-timer/.maestro/notification-ios.yaml], sequence=FlowSequence(flows=[], continueOnFailure=true), workspaceConfig=WorkspaceConfig(flows=null, includeTags=null, excludeTags=null, executionOrder=null, baselineBranch=null, notifications=null, disableRetries=false, platform=PlatformConfiguration(android=AndroidConfiguration(disableAnimations=false), ios=IOSConfiguration(disableAnimations=false, snapshotKeyHonorModalViews=null)), testOutputDir=null))
+13:51:19.469 [TRACE] ios.xctest.XCTestIOSDevice.open: Opening a connection
+13:51:19.470 [TRACE] xcuitest.XCTestDriverClient.restartXCTestRunner: Restarting XCTest Runner (uninstalling, installing and starting)
+13:51:19.471 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:19.480 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:19.480 [TRACE] xcuitest.XCTestDriverClient.restartXCTestRunner: XCTest Runner uninstalled, will install and start it
+13:51:19.482 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: start()
+13:51:19.482 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: [Start] Install XCUITest runner on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:19.482 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:19.483 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:19.484 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing build products
+13:51:19.576 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing build products
+13:51:19.576 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing maestro-driver-iosUITests-Runner app
+13:51:20.319 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing maestro-driver-iosUITests-Runner app
+13:51:20.320 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Start] Writing maestro-driver-ios app
+13:51:20.371 [ INFO] xcuitest.installer.IOSBuildProductsExtractor.extract: [Done] Writing maestro-driver-ios app
+13:51:20.374 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: Installing driver with xcodebuild
+13:51:20.377 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: [Start] Running XcUITest with `xcodebuild test-without-building` with 50670 and config: IOSDriverConfig(prebuiltRunner=false, sourceDirectory=driver-iPhoneSimulator, context=CLI, snapshotKeyHonorModalViews=null)
+13:51:20.382 [ INFO] util.CommandLineUtils.runCommand: Running command line operation: [xcodebuild, test-without-building, -xctestrun, /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/53F06185-FD9D-4901-B900-E241B9D45EB6751324952567316157/maestro-driver-ios-config.xctestrun, -destination, id=53F06185-FD9D-4901-B900-E241B9D45EB6, -derivedDataPath, /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/maestro_xctestrunner_xcodebuild_output7027024054701052317] with {TEST_RUNNER_PORT=50670}
+13:51:20.558 [ INFO] xcuitest.installer.LocalXCTestInstaller.startXCTestRunner: [Done] Running XcUITest with `xcodebuild test-without-building`
+13:51:20.559 [ INFO] xcuitest.installer.LocalXCTestInstaller.start$lambda$3: [Done] Install XCUITest runner on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:20.560 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:20.561 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:21.189 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:21.192 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:21.846 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:21.848 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:22.498 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:22.518 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:23.138 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:23.140 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:23.685 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:23.689 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:24.267 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:24.269 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:24.774 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:24.777 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:25.381 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:25.382 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:26.029 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:26.032 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:26.582 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:26.584 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:27.236 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:27.239 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:27.893 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:27.898 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:28.444 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:28.447 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:29.034 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:29.059 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:29.582 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:29.593 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:30.221 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:30.224 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:30.873 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:30.876 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:31.484 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:31.499 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:32.158 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:32.161 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:32.676 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:32.678 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:33.235 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:33.239 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:33.870 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:33.879 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:34.530 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:34.534 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:35.180 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:35.185 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:35.773 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:35.775 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:36.433 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:36.436 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:37.098 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:37.160 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:37.809 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:37.811 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:38.456 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:38.461 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:39.100 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:39.105 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:39.664 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:39.666 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:40.276 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:40.277 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:41.008 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:41.010 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:41.668 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:41.671 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:42.176 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:42.181 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:42.708 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:42.711 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:43.222 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:43.230 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:43.907 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:43.915 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:44.476 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:44.479 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:45.129 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:45.147 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:45.651 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:45.672 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:46.232 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:46.233 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:46.789 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:46.793 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:47.468 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:47.492 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:48.156 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:48.185 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Failed] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6, exception: java.net.ConnectException: Failed to connect to /127.0.0.1:50670
+13:51:48.712 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:49.018 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Done] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:51:49.419 [ INFO] maestro.cli.runner.TestRunner.runSingle: Running flow notification-ios.yaml...
+13:51:49.543 [ INFO] maestro.Maestro.cachedDeviceInfo_delegate$lambda$0: Getting device info
+13:51:50.013 [ INFO] maestro.Maestro.cachedDeviceInfo_delegate$lambda$0: Got device info: DeviceInfo(platform=IOS, widthPixels=1320, heightPixels=2868, widthGrid=440, heightGrid=956)
+13:51:50.831 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Define variables RUNNING
+13:51:50.878 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Define variables metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(defineVariablesCommand=DefineVariablesCommand(env={TITLE=Minuteurs, NEW=Nouveau minuteur, PLACEHOLDER=Ex. : pâtes, lessive, gainage, CUSTOM=Lessive, START=Démarrer, PASTA=Pâtes, ENDS=Fin à, PAUSE=Pause, NOTIF=Le temps est écoulé, MAESTRO_CLI_NO_ANALYTICS=1, MAESTRO_DRIVER_STARTUP_TIMEOUT=1800000, MAESTRO_FILENAME=notification-ios, MAESTRO_DEVICE_UDID=53F06185-FD9D-4901-B900-E241B9D45EB6, MAESTRO_SHARD_ID=1, MAESTRO_SHARD_INDEX=0}, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+13:51:50.885 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Define variables COMPLETED
+13:51:50.887 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Apply configuration RUNNING
+13:51:50.889 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Apply configuration metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(applyConfigurationCommand=ApplyConfigurationCommand(config=MaestroConfig(appId=com.pomwik.multitimer, name=null, tags=[], ext={}, onFlowStart=null, onFlowComplete=null, properties={}), label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+13:51:50.892 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$2: Apply configuration COMPLETED
+13:51:50.922 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$0: Launch app "com.pomwik.multitimer" RUNNING
+13:51:50.928 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Launch app "com.pomwik.multitimer" metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(launchAppCommand=LaunchAppCommand(appId=com.pomwik.multitimer, clearState=null, clearKeychain=null, stopApp=null, permissions=null, launchArguments=null, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+13:51:50.933 [ INFO] device.SimctlIOSDevice.setPermissions: [Start] Setting permissions all=allow through applesimutils
+13:51:50.934 [ INFO] util.LocalSimulatorUtils.setAppleSimutilsPermissions: [Start] Setting permissions via pinned applesimutils
+13:51:50.934 [ INFO] util.CommandLineUtils.runCommand: Running command line operation: [/Users/runner/.maestro/deps/applesimutils, --byId, 53F06185-FD9D-4901-B900-E241B9D45EB6, --bundle, com.pomwik.multitimer, --setPermissions, calendar=YES,camera=YES,contacts=YES,faceid=YES,homekit=YES,medialibrary=YES,microphone=YES,motion=YES,photos=YES,reminders=YES,siri=YES,speech=YES,userTracking=YES] with {}
+13:51:53.606 [ INFO] util.LocalSimulatorUtils.setAppleSimutilsPermissions: [Done] Setting permissions pinned applesimutils
+13:51:53.606 [ INFO] device.SimctlIOSDevice.setPermissions: [Done] Setting permissions through applesimutils
+13:51:53.613 [ INFO] device.SimctlIOSDevice.setPermissions: [Start] Setting Permissions all=allow through simctl
+13:51:53.614 [ INFO] util.CommandLineUtils.runCommand: Running command line operation: [xcrun, simctl, privacy, 53F06185-FD9D-4901-B900-E241B9D45EB6, grant, location-always, com.pomwik.multitimer] with {}
+13:56:53.708 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: null
+13:56:54.814 [ INFO] maestro.cli.runner.MaestroCommandRunner.runCommands$lambda$11: Launch app "com.pomwik.multitimer" metadata CommandMetadata(numberOfRuns=null, evaluatedCommand=MaestroCommand(launchAppCommand=LaunchAppCommand(appId=com.pomwik.multitimer, clearState=null, clearKeychain=null, stopApp=null, permissions=null, launchArguments=null, label=null, optional=false)), logMessages=[], insight=Insight(message=, level=NONE), aiReasoning=null, labeledCommand=null)
+13:56:55.286 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:56:55.291 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:57:00.930 [ERROR] maestro.cli.runner.TestRunner.runCatching-ta8aW1Q: Failed to run flow
+java.util.concurrent.TimeoutException
+	at util.CommandLineUtils.runCommand(CommandLineUtils.kt:41)
+	at util.CommandLineUtils.runCommand$default(CommandLineUtils.kt:16)
+	at util.LocalSimulatorUtils.setLocationPermission(LocalSimulatorUtils.kt:566)
+	at util.LocalSimulatorUtils.setSimctlPermissions(LocalSimulatorUtils.kt:556)
+	at device.SimctlIOSDevice.setPermissions(SimctlIOSDevice.kt:189)
+	at ios.LocalIOSDevice.setPermissions(LocalIOSDevice.kt:159)
+	at maestro.drivers.IOSDriver.setPermissions$lambda$55$lambda$54(IOSDriver.kt:520)
+	at maestro.drivers.IOSDriver.runDeviceCall(IOSDriver.kt:655)
+	at maestro.drivers.IOSDriver.setPermissions$lambda$55(IOSDriver.kt:519)
+	at maestro.utils.Metrics.measured(Metrics.kt:48)
+	at maestro.drivers.IOSDriver.setPermissions(IOSDriver.kt:518)
+	at maestro.Maestro.setPermissions$lambda$10(Maestro.kt:121)
+	at kotlinx.coroutines.InterruptibleKt.runInterruptibleInExpectedContext(Interruptible.kt:48)
+	at kotlinx.coroutines.InterruptibleKt.access$runInterruptibleInExpectedContext(Interruptible.kt:1)
+	at kotlinx.coroutines.InterruptibleKt$runInterruptible$2.invokeSuspend(Interruptible.kt:40)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+13:57:00.939 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Start] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:57:01.012 [ INFO] xcuitest.installer.LocalXCTestInstaller.xcTestDriverStatusCheck: [Done] Perform XCUITest driver status check on 53F06185-FD9D-4901-B900-E241B9D45EB6
+13:57:01.024 [ INFO] maestro.cli.report.TestDebugReporter.deleteOldFiles: Performing purge of logs older than 14 days from /Users/runner/work/multi-timer/multi-timer/.maestro/../captures/fr/maestro-notif/.maestro/tests
