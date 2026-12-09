@@ -104,6 +104,11 @@ jobs:
           # (chaque redémarrage relance des migrations qui ralentissent le pilote Maestro).
           xcrun simctl ui "$UDID" appearance light
           bar
+          # Vidéo de démonstration pour App Review (anglais, simulateur).
+          (cd .maestro && maestro --device "$UDID" test --debug-output ../captures/video/maestro demo-video-ios.yaml) \
+            || echo "::warning::vidéo de démonstration incomplète"
+          mkdir -p captures/video && find . -name 'demo-app-review*.mp4' -not -path './captures/*' -exec mv {} captures/video/ \; || true
+          ls -la captures/video || true
           run en -e TITLE='Multi Timer' -e NEW='New timer' -e PLACEHOLDER='E.g. pasta, laundry, plank' \
             -e CUSTOM='Laundry' -e START='Start' -e PASTA='Pasta' -e ENDS='Ends at' -e PAUSE='Pause' -e NOTIF='Time is up'
           lang fr fr_FR
@@ -128,7 +133,7 @@ jobs:
           if [ "$ref" = main ]; then target=ios-screenshots; else target="ios-screenshots-${ref//\//-}"; fi
           rm -rf /tmp/pub && mkdir -p /tmp/pub
           cp -R captures/. /tmp/pub/ 2>/dev/null || true
-          find /tmp/pub -size +40M -delete
+          find /tmp/pub -size +90M -delete
           cd /tmp/pub
           git init -q -b "$target"
           git config user.name "github-actions[bot]"
