@@ -1,0 +1,115 @@
+# Vidéo de démonstration pour App Review (simulateur), lancée par .github/workflows/ios.yml.
+# Elle commence au lancement de l'appli et montre le parcours type : préréglage,
+# nouveau minuteur nommé, plusieurs minuteurs en parallèle, pause / reprise / +1 min,
+# puis la notification de fin avec l'appli en arrière-plan.
+appId: com.pomwik.multitimer
+---
+# Préparation hors vidéo : état vierge et notifications autorisées.
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- stopApp
+- pressKey: Home
+- startRecording: demo-app-review
+- launchApp
+- extendedWaitUntil:
+    visible: 'Multi Timer'
+    timeout: 60000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 2500
+    optional: true
+# Préréglage en un geste.
+- tapOn: '.*Pasta.*'
+- extendedWaitUntil:
+    visible: 'Ends at.*'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 2500
+    optional: true
+# Nouveau minuteur nommé.
+- tapOn: 'New timer'
+- extendedWaitUntil:
+    visible: '45 min'
+    timeout: 10000
+- tapOn: 'E.g. pasta, laundry, plank'
+- inputText: 'Laundry'
+- pressKey: Enter
+- tapOn: '45 min'
+- swipe:
+    start: '50%,45%'
+    end: '50%,60%'
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 1500
+    optional: true
+- tapOn: 'Start · 45 min'
+- extendedWaitUntil:
+    visible: 'Laundry'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 2500
+    optional: true
+# Pause, reprise, +1 min.
+- tapOn: 'Pause'
+- extendedWaitUntil:
+    visible: 'Resume'
+    timeout: 5000
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 1500
+    optional: true
+- tapOn: 'Resume'
+- tapOn:
+    text: '\+1 min'
+    optional: true
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 2000
+    optional: true
+# Minuteur d'une minute, appli en arrière-plan, notification de fin.
+- tapOn: 'New timer'
+- extendedWaitUntil:
+    visible: '1 min'
+    timeout: 10000
+- tapOn: 'E.g. pasta, laundry, plank'
+- inputText: 'Tea'
+- pressKey: Enter
+- tapOn: '1 min'
+- swipe:
+    start: '50%,45%'
+    end: '50%,60%'
+- tapOn: 'Start · 1 min'
+- extendedWaitUntil:
+    visible: 'Tea'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 2500
+    optional: true
+- pressKey: Home
+- extendedWaitUntil:
+    visible: '.*Time is up.*'
+    timeout: 75000
+    optional: true
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 3000
+    optional: true
+# Retour dans l'appli depuis la notification ou l'icône.
+- tapOn:
+    text: '.*Time is up.*'
+    optional: true
+- launchApp
+- extendedWaitUntil:
+    visible: 'Multi Timer'
+    timeout: 15000
+- extendedWaitUntil:
+    visible: 'texte absent, simple pause'
+    timeout: 3000
+    optional: true
+- stopRecording
